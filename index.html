@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darshana Thakre | 3D Character Artist &amp; Designer</title>
+  <meta name="description" content="Portfolio of Darshana Thakre, a Computer Science and Engineering student with a passion for 3D character modeling in Blender and graphic design in Photoshop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0b17;
+      --bg-2: #151025;
+      --surface: #1b1530;
+      --surface-2: #241c3f;
+      --text: #f4f1fb;
+      --muted: #b5adcc;
+      --accent: #ff7a59;
+      --accent-2: #a78bfa;
+      --accent-3: #5eead4;
+      --border: #332a52;
+      --radius: 20px;
+      --font-head: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    :root[data-theme="light"] {
+      --bg: #fbf9ff;
+      --bg-2: #f1ecfb;
+      --surface: #ffffff;
+      --surface-2: #ede7fa;
+      --text: #1d1633;
+      --muted: #5b536f;
+      --accent: #c2410c;
+      --accent-2: #6d4ad8;
+      --accent-3: #0f766e;
+      --border: #ded6f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0; font-family: var(--font-body);
+      background: var(--bg); color: var(--text);
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-3); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent-3); outline-offset: 3px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--accent); color: #1a0d08; padding: 10px 16px;
+      border-radius: 8px; font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; color: #1a0d08; }
+    .container { width: min(1100px, 100% - 40px); margin-inline: auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
+    .logo { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+    nav a { display: inline-block; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: .95rem; }
+    nav a:hover, nav a[aria-current="true"] { background: var(--surface-2); color: var(--text); }
+    .theme-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+      display: grid; place-items: center;
+    }
+    .theme-btn:hover { border-color: var(--accent-2); }
+
+    /* Hero */
+    .hero { padding: 90px 0 80px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto auto;
+      width: 620px; height: 620px; border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 35%, transparent), transparent 65%);
+      pointer-events: none;
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--accent-3); font-weight: 600; font-size: .85rem;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.12; margin: 0; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin-bottom: 20px; letter-spacing: -.02em; }
+    .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 56ch; margin: 0 0 30px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px;
+      border-radius: 999px; font-weight: 600; text-decoration: none;
+      border: 2px solid var(--accent); transition: transform .2s ease, background .2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #1a0d08; }
+    :root[data-theme="light"] .btn-primary { color: #fff; }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--accent-2); border-color: var(--accent-2); color: #14092e; }
+    :root[data-theme="light"] .btn-primary:hover { color: #fff; }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--accent-2); transform: translateY(-2px); color: var(--text); }
+
+    /* Hero art: decorative low-poly cube */
+    .hero-art { display: grid; place-items: center; }
+    .art-card {
+      width: min(340px, 100%); aspect-ratio: 1; border-radius: 32px;
+      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border); display: grid; place-items: center;
+      position: relative;
+    }
+    .art-card svg { width: 78%; height: auto; animation: float 6s ease-in-out infinite; }
+    .art-card .tag {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 5px 14px; border-radius: 999px; font-size: .8rem; color: var(--muted); white-space: nowrap;
+    }
+    @keyframes float { 50% { transform: translateY(-12px) rotate(2deg); } }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    section.alt { background: var(--bg-2); }
+    .section-head { margin-bottom: 38px; }
+    .kicker { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 6px; }
+
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+    .about-grid p { margin: 0 0 16px; font-size: 1.05rem; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .stat b { font-family: var(--font-head); font-size: 1.7rem; color: var(--accent-3); display: block; }
+    .stat span { color: var(--muted); font-size: .9rem; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .card p { margin: 0; color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .icon {
+      width: 54px; height: 54px; border-radius: 15px; margin-bottom: 16px;
+      background: var(--surface-2); display: grid; place-items: center; font-size: 1.6rem;
+    }
+    .skill-card { transition: transform .25s ease, border-color .25s ease; }
+    .skill-card:hover { transform: translateY(-5px); border-color: var(--accent-2); }
+    .tools { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tools li { background: var(--surface-2); color: var(--accent-3); font-size: .85rem; font-weight: 500; padding: 5px 12px; border-radius: 999px; }
+
+    /* Showcase */
+    .showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .tile { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+    .tile .thumb { aspect-ratio: 4/3; display: grid; place-items: center; color: rgba(255,255,255,.9); font-size: 3rem; }
+    .tile:nth-child(1) .thumb { background: linear-gradient(135deg, #ff7a59, #a78bfa); }
+    .tile:nth-child(2) .thumb { background: linear-gradient(135deg, #5eead4, #6d4ad8); }
+    .tile:nth-child(3) .thumb { background: linear-gradient(135deg, #a78bfa, #ff7a59); }
+    .tile figcaption { padding: 16px 20px; }
+    .tile figcaption b { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+    .tile figcaption span { color: var(--muted); font-size: .9rem; }
+    .note { margin-top: 22px; color: var(--muted); font-size: .95rem; }
+
+    /* Education */
+    .edu { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+    .badge { background: var(--accent); color: #1a0d08; font-weight: 700; font-size: .8rem; padding: 4px 12px; border-radius: 999px; display: inline-block; margin-top: 12px; }
+    :root[data-theme="light"] .badge { color: #fff; }
+
+    /* Lists */
+    .check-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+    .check-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); }
+    .check-list li::before { content: "✦"; color: var(--accent); flex-shrink: 0; }
+
+    .strengths { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+    .strengths li {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 12px 22px; border-radius: 999px; font-weight: 500;
+    }
+    .strengths li:hover { border-color: var(--accent-3); }
+
+    /* Contact */
+    .contact-box {
+      border-radius: 32px; padding: 54px 36px; text-align: center;
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+    }
+    .contact-box h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
+    .contact-box p { max-width: 52ch; margin: 0 auto 26px; color: var(--muted); }
+    .contact-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .contact-links a {
+      display: inline-flex; gap: 10px; align-items: center;
+      background: var(--accent); color: #1a0d08;
+      padding: 13px 24px; border-radius: 999px; font-weight: 600; text-decoration: none;
+    }
+    :root[data-theme="light"] .contact-links a { color: #fff; }
+    .contact-links a:hover { background: var(--accent-2); color: #14092e; }
+    :root[data-theme="light"] .contact-links a:hover { color: #fff; }
+
+    footer { padding: 30px 0 40px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 52px; }
+      section { padding: 56px 0; }
+    }
+    @media (max-width: 560px) {
+      .nav-wrap { justify-content: center; }
+      .contact-box { padding: 38px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#top" aria-label="Darshana Thakre, home">Darshana<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#showcase">Showcase</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme" aria-pressed="false">☀️</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span aria-hidden="true">✦</span> Fresher · Open to internships &amp; entry-level roles</span>
+          <h1 id="hero-title">Hi, I'm Darshana.<br>I bring characters to life in <span class="grad">3D</span>.</h1>
+          <p class="lead">A motivated Computer Science and Engineering student with a passion for 3D character modeling and graphic design. Eager to learn from experienced professionals, strengthen my technical and professional skills, and contribute positively to a team.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#contact">Get in touch</a>
+            <a class="btn btn-ghost" href="#skills">View my skills</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="100,20 175,60 100,100 25,60" fill="#a78bfa"/>
+              <polygon points="25,60 100,100 100,185 25,145" fill="#6d4ad8"/>
+              <polygon points="175,60 100,100 100,185 175,145" fill="#ff7a59"/>
+              <polyline points="100,100 100,185" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/>
+              <polyline points="25,60 100,100 175,60" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/>
+              <polyline points="62,40 137,80 137,165" stroke="rgba(255,255,255,.2)" stroke-width="1.5" fill="none"/>
+            </svg>
+            <span class="tag">Low-poly mesh · Blender</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="alt" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">About me</div>
+          <h2 id="about-title">Creative mind, engineering foundation</h2>
+        </div>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>I'm currently in the 5th semester of my B.Tech in Computer Science and Engineering at G.H. Raisoni University, Saikheda. Alongside my engineering studies, I'm drawn to the creative side of technology: sculpting characters in Blender and refining visuals in Adobe Photoshop.</p>
+            <p>I enjoy working in teams, taking part in college activities and learning from people who've been in the field longer than me. I'm a fresher, ready to grow and add value from day one.</p>
+          </div>
+          <div class="stat-grid reveal">
+            <div class="stat"><b>5th</b><span>Semester, B.Tech CSE</span></div>
+            <div class="stat"><b>Rank 1</b><span>College Internal Hackathon</span></div>
+            <div class="stat"><b>1</b><span>Research paper presented</span></div>
+            <div class="stat"><b>NCC</b><span>Cadet, preparing B Certificate</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">What I do</div>
+          <h2 id="skills-title">Technical skills</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card skill-card reveal">
+            <div class="icon" aria-hidden="true">🧊</div>
+            <h3>3D modeling &amp; characters</h3>
+            <p>Creating 3D models and characters from scratch using Blender.</p>
+            <ul class="tools" aria-label="Tools"><li>Blender</li><li>Character creation</li></ul>
+          </article>
+          <article class="card skill-card reveal">
+            <div class="icon" aria-hidden="true">🎨</div>
+            <h3>Graphic design &amp; texturing</h3>
+            <p>Graphic design, texturing and image editing using Adobe Photoshop.</p>
+            <ul class="tools" aria-label="Tools"><li>Adobe Photoshop</li><li>Texturing</li><li>Image editing</li></ul>
+          </article>
+          <article class="card skill-card reveal">
+            <div class="icon" aria-hidden="true">💻</div>
+            <h3>Programming</h3>
+            <p>Solid fundamentals in programming from my Computer Science coursework.</p>
+            <ul class="tools" aria-label="Tools"><li>C programming</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section id="showcase" class="alt" aria-labelledby="show-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Work</div>
+          <h2 id="show-title">Showcase</h2>
+        </div>
+        <div class="showcase">
+          <!-- Replace each .thumb block with <img src="your-render.jpg" alt="Describe the artwork"> -->
+          <figure class="tile reveal">
+            <div class="thumb" aria-hidden="true">🧍</div>
+            <figcaption><b>3D character models</b><span>Blender renders · coming soon</span></figcaption>
+          </figure>
+          <figure class="tile reveal">
+            <div class="thumb" aria-hidden="true">🖌️</div>
+            <figcaption><b>Texturing studies</b><span>Photoshop textures · coming soon</span></figcaption>
+          </figure>
+          <figure class="tile reveal">
+            <div class="thumb" aria-hidden="true">🖼️</div>
+            <figcaption><b>Graphic design</b><span>Posters &amp; edits · coming soon</span></figcaption>
+          </figure>
+        </div>
+        <p class="note reveal">My 3D and design work is being added here. Get in touch if you'd like to see more.</p>
+      </div>
+    </section>
+
+    <!-- EDUCATION + ACHIEVEMENTS -->
+    <section id="achievements" aria-labelledby="ach-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Learning &amp; recognition</div>
+          <h2 id="ach-title">Education, research &amp; achievements</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🎓</div>
+            <h3>Education</h3>
+            <p><strong>Bachelor of Technology (B.Tech), Computer Science and Engineering</strong><br>G.H. Raisoni University, Saikheda</p>
+            <span class="badge">Currently in 5th semester</span>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">📄</div>
+            <h3>Research</h3>
+            <p>Collaborated with a team to publish a research paper, presented at the 2nd International Conference at IIIE.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🏆</div>
+            <h3>Hackathon</h3>
+            <p>Participated in the college Internal Hackathon, where our team secured Rank 1.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section id="leadership" class="alt" aria-labelledby="lead-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Beyond the classroom</div>
+          <h2 id="lead-title">Leadership &amp; activities</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🎖️</div>
+            <h3>NCC Cadet</h3>
+            <p>Currently preparing for the B Certificate.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">📣</div>
+            <h3>Student Council</h3>
+            <p>Public Relations (PR) Member.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>College life</h3>
+            <p>Actively participate in college activities and initiatives.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRENGTHS -->
+    <section aria-labelledby="str-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">How I work</div>
+          <h2 id="str-title">Strengths</h2>
+        </div>
+        <ul class="strengths reveal">
+          <li>Communication</li>
+          <li>Teamwork</li>
+          <li>Leadership</li>
+          <li>Problem-solving</li>
+          <li>Self-confidence</li>
+          <li>Willingness to learn</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="alt" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-box reveal">
+          <h2 id="contact-title">Let's create something together</h2>
+          <p>I'm a fresher looking for opportunities to learn, grow and contribute to a team. Reach out and let's talk.</p>
+          <ul class="contact-links">
+            <li><a href="mailto:tdarshana20005@gmail.com"><span aria-hidden="true">✉️</span> tdarshana20005@gmail.com</a></li>
+            <li><a href="tel:+918815758407"><span aria-hidden="true">📞</span> 8815758407</a></li>
+          </ul>
+          <p style="margin:24px 0 0; font-size:.95rem;">📍 Sausar, Madhya Pradesh, India</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year">2026</span> Darshana Thakre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (dark by default, remembers choice when storage is available)
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+      var theme = 'dark';
+      try { theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+      function apply(t) {
+        root.setAttribute('data-theme', t);
+        var dark = t === 'dark';
+        btn.textContent = dark ? '☀️' : '🌙';
+        btn.setAttribute('aria-pressed', String(!dark));
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      apply(theme);
+      btn.addEventListener('click', function () {
+        theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        apply(theme);
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+      });
+    })();
+
+    // Scroll reveal
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+
+    // Highlight current section in nav
+    (function () {
+      var links = document.querySelectorAll('nav a');
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && map[e.target.id]) {
+            links.forEach(function (a) { a.removeAttribute('aria-current'); });
+            map[e.target.id].setAttribute('aria-current', 'true');
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(map).forEach(function (id) {
+        var s = document.getElementById(id);
+        if (s) io.observe(s);
+      });
+    })();
+  </script>
+</body>
+</html>
